@@ -81,6 +81,18 @@
                 <p>Configure your API integrations for UID Check, Auto Top-Up, Payment and Telegram Bot</p>
             </div>
 
+            <!-- 0. Free Fire Info Checker Button Status -->
+            <div class="api-card">
+                <div class="api-card-header" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                    <div class="api-card-title">🔍 Free Fire Info Checker Button</div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="infoCheckerEnabled" onchange="saveInfoChecker()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="info-box" style="margin-top: 15px; margin-bottom: 0;">💡 এই অপশনটি অন করলে ইউজার সাইডে "Free Fire Info Checker" বাটনটি দেখাবে, অফ করলে গায়েব হয়ে যাবে।</div>
+            </div>
+
             <!-- 1. UID Check API -->
             <div class="api-card">
                 <div class="api-card-header">
@@ -338,6 +350,10 @@
                 const snap = await get(ref(database, 'apiSettings'));
                 if (snap.exists()) {
                     const data = snap.val();
+                    // Info Checker Data Load
+                    if (data.infoChecker) {
+                        document.getElementById('infoCheckerEnabled').checked = data.infoChecker.enabled || false;
+                    }
                     if (data.uid) {
                         document.getElementById('uidEnabled').checked = data.uid.enabled || false;
                         document.getElementById('uidProvider').value = data.uid.provider || '';
@@ -369,6 +385,18 @@
                 }
             } catch (err) { console.error(err); }
         }
+
+        // Save Info Checker Settings Directly
+        window.saveInfoChecker = async function() {
+            const isEnabled = document.getElementById('infoCheckerEnabled').checked;
+            try {
+                await set(ref(database, 'apiSettings/infoChecker'), { enabled: isEnabled });
+                showToast(isEnabled ? '✅ Info Checker Button ON' : '❌ Info Checker Button OFF');
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Error Saving!');
+            }
+        };
 
         window.saveUidApi = async function() {
             const settings = {
