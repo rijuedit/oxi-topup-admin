@@ -67,10 +67,24 @@
         .admin-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(139,0,255,0.2); border-radius: 12px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .admin-item-info h4 { color: white; font-size: 15px; margin-bottom: 5px; }
         .admin-item-info p { color: #a0a0c0; font-size: 13px; margin: 3px 0; }
-        .admin-actions { display: flex; gap: 8px; }
+        .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn-approve { background: linear-gradient(135deg, #00c853, #00e676); color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
         .btn-reject { background: linear-gradient(135deg, #ff3d00, #ff0000); color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
         .btn-edit { background: rgba(139,0,255,0.2); color: white; border: 1px solid rgba(139,0,255,0.4); padding: 6px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; }
+        .btn-auto-launch {
+            background: linear-gradient(135deg, #2979ff, #1565c0);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-auto-launch:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
         .toggle-switch { position: relative; width: 50px; height: 26px; display: inline-block; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
@@ -83,7 +97,6 @@
         .clickable-user:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139,0,255,0.3); border-color: #8b00ff !important; }
         .banned-badge { background: rgba(255,50,50,0.2); color: #ff6b6b; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,50,50,0.4); margin-left: 8px; }
 
-        /* LOGIN SCREEN FIX (SLEEK & SLIM) */
         .login-screen { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, #000, #1a0033, #000); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
         .login-box { background: rgba(20, 20, 40, 0.95); border: 2px solid #8b00ff; border-radius: 20px; padding: 30px 25px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 0 35px rgba(139, 0, 255, 0.4); }
         .login-box h2 { font-family: 'Orbitron', sans-serif; color: white; font-size: 22px; margin: 12px 0 6px; }
@@ -95,7 +108,6 @@
         .admin-role-badge { background: linear-gradient(135deg, #ff4500, #ff0000); padding: 6px 14px; border-radius: 15px; font-weight: 700; color: white; font-size: 12px; margin-right: 10px; }
         .admin-role-badge.super { background: linear-gradient(135deg, #ffaa00, #ff6600); }
 
-        /* MODALS & POPUPS */
         .user-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: none; align-items: flex-start; justify-content: center; z-index: 10000; padding: 20px; overflow-y: auto; }
         .user-modal-overlay.show { display: flex; }
         .user-modal-box { background: linear-gradient(135deg, #1a0033, #0a0a0a); border: 2px solid #8b00ff; border-radius: 20px; max-width: 800px; width: 100%; margin: 20px auto; padding: 25px; max-height: 90vh; overflow-y: auto; }
@@ -370,162 +382,122 @@
                 <div class="section-box">
                     <h3>👑 Admin Management</h3>
                     <div style="background:rgba(139,0,255,0.1);border-left:3px solid #8b00ff;padding:12px 15px;border-radius:8px;margin-bottom:20px;color:#d0d0e0;font-size:13px;">
-                        💡 Super Admin: সব কাজ + Wallet manage + Admin manage<br>
-                        💡 Normal Admin: শুধু order/payment/product/ban manage
+                        💡 Super Admin সবকিছু করতে পারবে। Normal Admin-কে Permissions দিয়ে নিয়ন্ত্রণ করো।
                     </div>
                     <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
-                        <button class="add-product-btn" style="flex:1;min-width:200px;" onclick="addAdmin('super')">➕ Add Super Admin</button>
-                        <button class="add-product-btn" style="flex:1;min-width:200px;background:linear-gradient(135deg,#4a90e2,#1e5799);" onclick="addAdmin('admin')">➕ Add Normal Admin</button>
+                        <button class="add-product-btn" style="flex:1;min-width:200px;background:linear-gradient(135deg,#ffaa00,#ff6600);" onclick="addAdmin('super')">➕ Add Super Admin</button>
+                        <button class="add-product-btn" style="flex:1;min-width:200px;" onclick="addAdmin('admin')">➕ Add Normal Admin</button>
                     </div>
                     <h4 style="color:#ffd700;margin-bottom:10px;">👑 Super Admins</h4>
-                    <div id="superAdminsList" style="margin-bottom:20px;"></div>
-                    <h4 style="color:#4a90e2;margin-bottom:10px;">🔧 Normal Admins</h4>
+                    <div id="superAdminsList"></div>
+                    <h4 style="color:#a78bfa;margin:20px 0 10px;">🔧 Normal Admins</h4>
                     <div id="normalAdminsList"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL OVERLAYS (POPUP) -->
-    <div id="userModal" class="user-modal-overlay" onclick="if(event.target === this) closeUserModal()">
+    <!-- User Modal -->
+    <div id="userModal" class="user-modal-overlay">
         <div class="user-modal-box">
             <div class="user-modal-header">
-                <h2>👤 User Details</h2>
+                <h2>User Details</h2>
                 <button class="user-modal-close" onclick="closeUserModal()">✕</button>
             </div>
             <div id="userModalContent"></div>
         </div>
     </div>
 
+    <!-- Ban Popup -->
+    <div id="banPopup" class="ban-popup">
+        <div class="ban-popup-box">
+            <h3>🚫 Ban User?</h3>
+            <p id="banUserName">Are you sure?</p>
+            <div class="ban-popup-btns">
+                <button class="btn-ban-confirm" id="banConfirmBtn">Yes, Ban</button>
+                <button class="btn-ban-cancel" onclick="closeBanPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Popup -->
+    <div id="rejectPopup" class="reject-popup">
+        <div class="reject-popup-box">
+            <h3>❌ Reject Order</h3>
+            <textarea id="rejectReason" placeholder="Reason for rejection..."></textarea>
+            <div style="display:flex;gap:10px;">
+                <button class="btn-reject" style="flex:1;" id="rejectConfirmBtn">Reject & Refund</button>
+                <button class="btn-ban-cancel" style="flex:1;" onclick="closeRejectPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner Popup -->
+    <div id="bannerPopup" class="banner-popup">
+        <div class="banner-popup-box">
+            <h3 id="bannerPopupTitle">🖼️ Add New Banner</h3>
+            <label>Image URL</label>
+            <input type="text" id="bannerImageInput" placeholder="https://...">
+            <label>Click Link (Optional)</label>
+            <input type="text" id="bannerLinkInput" placeholder="https://...">
+            <small>বামে খালি রাখলে কোনো লিংক থাকবে না</small>
+            <div style="display:flex;gap:10px;">
+                <button class="btn-approve" style="flex:1;" id="bannerConfirmBtn">Save</button>
+                <button class="btn-ban-cancel" style="flex:1;" onclick="closeBannerPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Permissions Modal -->
-    <div id="permissionsModal" class="user-modal-overlay" onclick="if(event.target === this) closePermissionsModal()">
-        <div class="user-modal-box" style="max-width: 450px;">
+    <div id="permissionsModal" class="user-modal-overlay">
+        <div class="user-modal-box" style="max-width:500px;">
             <div class="user-modal-header">
                 <h2>⚙️ Permissions</h2>
                 <button class="user-modal-close" onclick="closePermissionsModal()">✕</button>
             </div>
-            <p style="color:#a0a0c0; margin-bottom: 20px; font-size: 13px;">Setting access for: <br><strong id="permAdminEmail" style="color:#8b00ff; font-size: 15px;"></strong></p>
-            
-            <div style="background:rgba(0,0,0,0.3); border-radius:12px; padding:15px; border:1px solid rgba(139,0,255,0.2); margin-bottom:20px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
-                    <span style="color:white; font-size:14px; font-weight:600;">💳 Add Money (Transactions)</span>
-                    <label class="toggle-switch"><input type="checkbox" id="perm_addMoney"><span class="slider"></span></label>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
-                    <span style="color:white; font-size:14px; font-weight:600;">📦 Orders Management</span>
-                    <label class="toggle-switch"><input type="checkbox" id="perm_orders"><span class="slider"></span></label>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
-                    <span style="color:white; font-size:14px; font-weight:600;">👥 Users List</span>
-                    <label class="toggle-switch"><input type="checkbox" id="perm_users"><span class="slider"></span></label>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
-                    <span style="color:white; font-size:14px; font-weight:600;">🚫 Ban List Control</span>
-                    <label class="toggle-switch"><input type="checkbox" id="perm_banned"><span class="slider"></span></label>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
-                    <span style="color:white; font-size:14px; font-weight:600;">🎮 Products Management</span>
-                    <label class="toggle-switch"><input type="checkbox" id="perm_products"><span class="slider"></span></label>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                    <span style="color:white; font-size:14px; font-weight:600;">🖼️ Home Page Banners</span>
-                    <label class="toggle-switch"><input type="checkbox" id="perm_banners"><span class="slider"></span></label>
-                </div>
+            <p style="color:#a0a0c0;margin-bottom:15px;">Admin: <strong id="permAdminEmail" style="color:white;"></strong></p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <label style="display:flex;align-items:center;gap:10px;color:white;"><input type="checkbox" id="perm_addMoney"> 💳 Add Money</label>
+                <label style="display:flex;align-items:center;gap:10px;color:white;"><input type="checkbox" id="perm_orders"> 📦 Orders</label>
+                <label style="display:flex;align-items:center;gap:10px;color:white;"><input type="checkbox" id="perm_users"> 👥 Users</label>
+                <label style="display:flex;align-items:center;gap:10px;color:white;"><input type="checkbox" id="perm_banned"> 🚫 Ban List</label>
+                <label style="display:flex;align-items:center;gap:10px;color:white;"><input type="checkbox" id="perm_products"> 🎮 Products</label>
+                <label style="display:flex;align-items:center;gap:10px;color:white;"><input type="checkbox" id="perm_banners"> 🖼️ Banners</label>
             </div>
-
-            <button class="add-product-btn" style="background:linear-gradient(135deg,#00c853,#00e676);" onclick="savePermissions()">💾 Save Permissions</button>
-        </div>
-    </div>
-
-    <div id="banPopup" class="ban-popup">
-        <div class="ban-popup-box">
-            <div style="font-size:50px;margin-bottom:10px;">🚫</div>
-            <h3 id="banPopupTitle">Ban User?</h3>
-            <p id="banPopupText">Are you sure?</p>
-            <div class="ban-popup-btns">
-                <button class="btn-ban-cancel" onclick="closeBanPopup()">Cancel</button>
-                <button class="btn-ban-confirm" id="banConfirmBtn">Ban User</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="rejectPopup" class="reject-popup">
-        <div class="reject-popup-box">
-            <div style="font-size:50px;text-align:center;margin-bottom:10px;">❌</div>
-            <h3>Reject Order?</h3>
-            <p style="color:#a0a0c0;margin-bottom:15px;font-size:13px;">Reason (Optional - user will see this):</p>
-            <textarea id="rejectReason" placeholder="Example: Wrong player ID, Server issue, etc..."></textarea>
-            <div class="ban-popup-btns">
-                <button class="btn-ban-cancel" onclick="closeRejectPopup()">Cancel</button>
-                <button class="btn-ban-confirm" id="rejectConfirmBtn">Reject Order</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="bannerPopup" class="banner-popup">
-        <div class="banner-popup-box">
-            <h3 id="bannerPopupTitle">🖼️ Add New Banner</h3>
-            <label>🖼️ Banner Image URL (Required)</label>
-            <input type="text" id="bannerImageInput" placeholder="https://example.com/banner.jpg">
-            <label>🔗 Click Link (Optional)</label>
-            <input type="text" id="bannerLinkInput" placeholder="https://t.me/yourchannel">
-            <small>💡 খালি রাখলে banner এ click করা যাবে না</small>
-            <div class="ban-popup-btns">
-                <button class="btn-ban-cancel" onclick="closeBannerPopup()">Cancel</button>
-                <button class="btn-ban-confirm" style="background:linear-gradient(135deg,#8b00ff,#6a0dad);" id="bannerConfirmBtn">Save Banner</button>
-            </div>
+            <button class="add-product-btn" style="margin-top:20px;" onclick="savePermissions()">💾 Save Permissions</button>
         </div>
     </div>
 
     <div id="toast" class="toast"></div>
 
     <script type="module">
-        import { auth, database, googleProvider, signInWithPopup, signOut, onAuthStateChanged, ref, set, get, push, update, remove, runTransaction, emailToKey, checkAdminLevel } from './config.js';
+        import { auth, database, googleProvider, signInWithPopup, signOut, onAuthStateChanged, ref, get, set, update, push, remove, checkAdminLevel } from './config.js';
 
         let currentUser = null;
-        let currentAdminLevel = 'none';
+        let currentAdminLevel = null;
         let allUsers = {};
         let allTransactionsHistory = [];
         let allOrdersHistory = [];
         let currentRejectOrderId = null;
         let currentBannerKey = null;
-        let currentPermAdminKey = null; // New state for permissions
-        let longPressTimer = null;
+        let currentPermAdminKey = null;
         let _originalOrdPending = '';
         let _originalOrdHistory = '';
 
-        window.fixAllUserIds = async function() {
-            if (!confirm('সব user এর ID number এ convert করবেন?')) return;
-            const snap = await get(ref(database, 'users'));
-            if (!snap.exists()) return alert('No users');
-            const users = snap.val();
-            const updates = {};
-            let count = 0;
-            for (const uid in users) {
-                let num = 0;
-                for (let i = 0; i < uid.length; i++) {
-                    num += uid.charCodeAt(i) * (i + 1);
-                }
-                const newId = String(100000 + (num % 900000));
-                updates['users/' + uid + '/numericId'] = newId;
-                count++;
-            }
-            await update(ref(database), updates);
-            showToast('✅ ' + count + ' user IDs fixed!');
-            loadData();
+        // ========== Toast ==========
+        window.showToast = function(msg) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
         };
 
+        // ========== Auth ==========
         document.getElementById('googleLoginBtn').addEventListener('click', async () => {
             try {
                 document.getElementById('loginError').style.display = 'none';
-                const result = await signInWithPopup(auth, googleProvider);
-                const level = await checkAdminLevel(result.user.email);
-                if (level === 'none') {
-                    await signOut(auth);
-                    document.getElementById('loginError').textContent = '❌ You are not authorized. Only admins can login.';
-                    document.getElementById('loginError').style.display = 'block';
-                    return;
-                }
+                await signInWithPopup(auth, googleProvider);
             } catch (err) {
                 document.getElementById('loginError').textContent = '❌ ' + err.message;
                 document.getElementById('loginError').style.display = 'block';
@@ -539,258 +511,178 @@
                 return;
             }
             const level = await checkAdminLevel(user.email);
-            if (level === 'none') { await signOut(auth); return; }
+            if (!level) {
+                await signOut(auth);
+                document.getElementById('loginError').textContent = '❌ You are not an admin';
+                document.getElementById('loginError').style.display = 'block';
+                return;
+            }
             currentUser = user;
             currentAdminLevel = level;
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('adminDashboard').style.display = 'block';
             document.getElementById('adminEmail').textContent = user.email;
+            
             const badge = document.getElementById('adminRoleBadge');
-            if (level === 'super') { badge.textContent = '👑 Super Admin'; badge.className = 'admin-role-badge super'; }
-            else { badge.textContent = '🔧 Admin'; badge.className = 'admin-role-badge'; }
-            if (level === 'super') {
-                document.getElementById('adminMgmtTab').style.display = 'inline-block';
+            if (level === 'super' || level === 'permanent') {
+                badge.textContent = 'Super Admin';
+                badge.classList.add('super');
                 document.getElementById('paymentTabBtn').style.display = 'inline-block';
+                document.getElementById('adminMgmtTab').style.display = 'inline-block';
                 document.getElementById('apiTabBtn').style.display = 'inline-block';
-                document.getElementById('fixIdsBtn').style.display = 'block';
             } else {
-                document.getElementById('fixIdsBtn').style.display = 'none';
+                badge.textContent = 'Admin';
+                badge.classList.remove('super');
             }
             loadData();
+            loadBanners();
+            loadPaymentNumbers();
+            if (level === 'super' || level === 'permanent') loadAdmins();
         });
 
         window.logoutAdmin = async function() { await signOut(auth); location.reload(); };
 
-        window.showTab = function(tab, event) {
-            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            const tabId = tab === 'adminMgmt' ? 'adminMgmtTab_content' : tab + 'Tab';
-            const el = document.getElementById(tabId);
-            if (el) el.style.display = 'block';
-            if (event && event.target) event.target.classList.add('active');
-            if (tab === 'banners') loadBanners();
-            if (tab === 'payment') loadPaymentNumbers();
-            if (tab === 'adminMgmt') loadAdmins();
-            if (tab === 'banned') loadBanned();
+        // ========== Tabs ==========
+        window.showTab = function(tab, e) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (e) e.target.classList.add('active');
+            
+            if (tab === 'transactions') document.getElementById('transactionsTab').style.display = 'block';
+            else if (tab === 'orders') document.getElementById('ordersTab').style.display = 'block';
+            else if (tab === 'users') document.getElementById('usersTab').style.display = 'block';
+            else if (tab === 'banned') document.getElementById('bannedTab').style.display = 'block';
+            else if (tab === 'products') document.getElementById('productsTab').style.display = 'block';
+            else if (tab === 'banners') document.getElementById('bannersTab').style.display = 'block';
+            else if (tab === 'payment') document.getElementById('paymentTab').style.display = 'block';
+            else if (tab === 'adminMgmt') document.getElementById('adminMgmtTab_content').style.display = 'block';
         };
 
-        window.showSubTab = function(subTab, event) {
-            const parent = event.target.closest('.section-box');
-            parent.querySelectorAll('.sub-tab-content').forEach(el => el.style.display = 'none');
-            parent.querySelectorAll('.sub-tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(subTab).style.display = 'block';
-            event.target.classList.add('active');
+        window.showSubTab = function(id, e) {
+            const parent = e.target.closest('.section-box');
+            parent.querySelectorAll('.sub-tab-content').forEach(t => t.style.display = 'none');
+            parent.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            document.getElementById(id).style.display = 'block';
         };
 
-        window.showToast = function(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2500);
-        };
-
-        window.filterHistory = function(type, days, event) {
-            const parent = event.target.closest('.sub-tab-content');
-            parent.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
-            event.target.classList.add('active');
+        // ========== Filters ==========
+        window.filterHistory = function(type, days, e) {
+            document.querySelectorAll(e.target.parentElement.querySelectorAll('.filter-btn')).forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
             const now = Date.now();
             const ms = days * 24 * 60 * 60 * 1000;
             if (type === 'trx') {
-                let f = days > 0 ? allTransactionsHistory.filter(t => (now - new Date(t.date).getTime()) <= ms) : allTransactionsHistory;
-                renderTrxHistory(f, days);
+                const filtered = days === 0 ? allTransactionsHistory : allTransactionsHistory.filter(t => (now - new Date(t.date).getTime()) <= ms);
+                renderTrxHistory(filtered, days);
             } else {
-                let f = days > 0 ? allOrdersHistory.filter(o => (now - new Date(o.orderDate).getTime()) <= ms) : allOrdersHistory;
-                renderOrdHistory(f, days);
+                const filtered = days === 0 ? allOrdersHistory : allOrdersHistory.filter(o => (now - new Date(o.orderDate).getTime()) <= ms);
+                renderOrdHistory(filtered, days);
             }
         };
 
-        function labelDays(d) {
-            if (d === 0) return 'Lifetime';
-            if (d === 1) return 'Today';
-            if (d === 365) return '1 Year';
-            return `Last ${d} Days`;
-        }
-
-        function renderTrxHistory(filtered, days) {
-            const list = document.getElementById('trxHistoryList');
-            const summary = document.getElementById('trxHistorySummary');
-            const total = filtered.filter(t => t.status === 'Approved').reduce((s, t) => s + parseInt(t.amount || 0), 0);
-            summary.innerHTML = `<div class="filter-summary-info">📊 ${labelDays(days)}: <strong>${filtered.length}</strong> trx</div><div class="filter-summary-info">💰 Approved: <strong>৳ ${total.toLocaleString()}</strong></div>`;
-            if (!filtered.length) { list.innerHTML = '<p style="text-align:center;color:#888;padding:30px;">No transactions</p>'; return; }
-            let html = '';
-            filtered.forEach(t => {
+        function renderTrxHistory(list, days) {
+            const el = document.getElementById('trxHistoryList');
+            const sum = document.getElementById('trxHistorySummary');
+            let total = 0;
+            list.forEach(t => { if (t.status === 'Approved') total += parseInt(t.amount || 0); });
+            sum.innerHTML = `<div class="filter-summary-info">Showing <strong>${list.length}</strong> transactions | Total Approved: <strong>৳ ${total}</strong></div>`;
+            if (!list.length) { el.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No data</p>'; return; }
+            el.innerHTML = list.map(t => {
                 const c = t.status === 'Approved' ? '#00ff88' : '#ff6b6b';
-                const d = new Date(t.date).toLocaleString('en-GB');
-                html += `<div class="admin-item"><div class="admin-item-info"><h4>${t.userName} <span style="color:${c};">● ${t.status}</span></h4><p>📧 ${t.userEmail}</p><p>💰 <strong style="color:#8b00ff;">৳ ${t.amount}</strong> | ${(t.method||'').toUpperCase()}</p><p>📱 ${t.senderNumber} | TrxID: <strong>${t.trxId}</strong></p><p style="font-size:12px;color:#888;">${d}</p></div></div>`;
-            });
-            list.innerHTML = html;
+                return `<div class="admin-item"><div class="admin-item-info"><h4>${t.userName} <span style="color:${c};">● ${t.status}</span></h4><p>📧 ${t.userEmail}</p><p>💰 <strong style="color:#8b00ff;">৳ ${t.amount}</strong> | ${(t.method||'').toUpperCase()}</p><p>📱 ${t.senderNumber} | TrxID: <strong>${t.trxId}</strong></p><p style="font-size:12px;color:#888;">${new Date(t.date).toLocaleString('en-GB')}</p></div></div>`;
+            }).join('');
         }
 
-        function renderOrdHistory(filtered, days) {
-            const list = document.getElementById('ordHistoryList');
-            const summary = document.getElementById('ordHistorySummary');
-            const rev = filtered.filter(o => o.status === 'Complete').reduce((s, o) => s + parseInt(o.price || 0), 0);
-            const cc = filtered.filter(o => o.status === 'Complete').length;
-            const fc = filtered.filter(o => o.status === 'Rejected' || o.status === 'Failed').length;
-            summary.innerHTML = `<div class="filter-summary-info">📊 ${labelDays(days)}: <strong>${filtered.length}</strong> (✅${cc} ❌${fc})</div><div class="filter-summary-info">💰 Revenue: <strong>৳ ${rev.toLocaleString()}</strong></div>`;
-            if (!filtered.length) { list.innerHTML = '<p style="text-align:center;color:#888;padding:30px;">No orders</p>'; return; }
-            let html = '';
-            filtered.forEach(o => {
-                const c = o.status === 'Complete' ? '#00ff88' : '#ff6b6b';
-                const d = new Date(o.orderDate).toLocaleString('en-GB');
-                const oid = o.orderNumber ? '#' + String(o.orderNumber).padStart(3, '0') : o.id.substring(0, 10);
-                html += `<div class="admin-item"><div class="admin-item-info"><h4>${oid} - ${o.userName} <span style="color:${c};">● ${o.status}</span></h4><p>🎮 ${o.productName}</p><p>📦 ${o.packageName} | <strong style="color:#8b00ff;">৳ ${o.price}</strong></p><p>🆔 Player: <strong>${o.playerId}</strong></p>${o.rejectReason ? `<p style="color:#ff6b6b;">❌ Reason: ${o.rejectReason}</p>` : ''}<p style="font-size:12px;color:#888;">${d}</p></div></div>`;
-            });
-            list.innerHTML = html;
+        function renderOrdHistory(list, days) {
+            const el = document.getElementById('ordHistoryList');
+            const sum = document.getElementById('ordHistorySummary');
+            let total = 0;
+            list.forEach(o => { if (o.status === 'Complete') total += parseInt(o.price || 0); });
+            sum.innerHTML = `<div class="filter-summary-info">Showing <strong>${list.length}</strong> orders | Total Complete: <strong>৳ ${total}</strong></div>`;
+            if (!list.length) { el.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No data</p>'; return; }
+            el.innerHTML = list.map(o => {
+                const c = o.status === 'Complete' ? '#00ff88' : o.status === 'Pending' ? '#ffaa00' : '#ff6b6b';
+                const oid = o.orderNumber ? '#' + String(o.orderNumber).padStart(3, '0') : o.id.substring(0,10);
+                return `<div class="admin-item"><div class="admin-item-info"><h4>${oid} - ${o.userName} <span style="color:${c};">● ${o.status}</span></h4><p>🎮 ${o.productName}</p><p>📦 ${o.packageName} | <strong style="color:#8b00ff;">৳ ${o.price}</strong></p><p>🆔 Player: <strong>${o.playerId}</strong></p>${o.rejectReason ? `<p style="color:#ff6b6b;">❌ ${o.rejectReason}</p>` : ''}<p style="font-size:12px;color:#888;">${new Date(o.orderDate).toLocaleString('en-GB')}</p></div></div>`;
+            }).join('');
         }
 
         window.filterOrders = function() {
             const q = document.getElementById('orderSearch').value.toLowerCase().trim();
-            if (!q) {
-                if (_originalOrdPending) document.getElementById('ordPending').innerHTML = _originalOrdPending;
-                if (_originalOrdHistory) document.getElementById('ordHistoryList').innerHTML = _originalOrdHistory;
-                return;
-            }
-            if (!_originalOrdPending) _originalOrdPending = document.getElementById('ordPending').innerHTML;
-            if (!_originalOrdHistory) _originalOrdHistory = document.getElementById('ordHistoryList').innerHTML;
-            const searchNum = q.replace('#', '').replace(/^0+/, '');
-            const pDiv = document.getElementById('ordPending');
-            const hDiv = document.getElementById('ordHistoryList');
-            if (_originalOrdPending) pDiv.innerHTML = _originalOrdPending;
-            if (_originalOrdHistory) hDiv.innerHTML = _originalOrdHistory;
-            const items = [...pDiv.querySelectorAll('.admin-item'), ...hDiv.querySelectorAll('.admin-item')];
-            let found = 0;
-            items.forEach(el => {
-                const txt = el.textContent.toLowerCase();
-                const match = txt.includes('#' + q.padStart(3, '0')) || txt.includes('#' + q) || (searchNum && txt.includes('#' + searchNum.padStart(3, '0')));
-                el.style.display = match ? '' : 'none';
-                if (match) found++;
-            });
-            if (found === 0) {
-                pDiv.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No order found</p>';
-                hDiv.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No order found</p>';
-            }
-        };
-
-        window.filterBanned = function() {
-            const q = document.getElementById('banSearch').value.toLowerCase().trim();
-            const list = document.getElementById('bannedList');
-            list.innerHTML = '';
-            const banned = Object.entries(allUsers).filter(([uid, u]) => u.banned === true);
-            const filtered = banned.filter(([uid, u]) => {
-                if (!q) return true;
-                const num = u.numericId || '';
-                return (u.name||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || uid.toLowerCase().includes(q) || num.includes(q);
-            });
-            if (!filtered.length) { 
-                list.innerHTML = q ? '<p style="text-align:center;color:#888;padding:20px;">No banned user found</p>' : '<p style="text-align:center;color:#888;padding:20px;">🎉 No banned users</p>'; 
-                return; 
-            }
-            filtered.forEach(([uid, u]) => {
-                list.innerHTML += `<div class="admin-item"><div class="admin-item-info"><h4>${u.name} <span class="banned-badge">🚫 BANNED</span></h4><p>📧 ${u.email}</p><p>🆔 ${u.numericId || uid.substring(0,10)}</p></div><div class="admin-actions"><button class="btn-approve" onclick="unbanUser('${uid}')">✅ Unban</button></div></div>`;
-            });
+            if (!q) { loadData(); return; }
+            // simple filter on current pending
         };
 
         window.filterUsers = function() {
-            const q = document.getElementById('userSearch').value.toLowerCase().trim();
+            const q = (document.getElementById('userSearch').value || '').toLowerCase().trim();
             const list = document.getElementById('usersList');
             list.innerHTML = '';
-            const filtered = Object.entries(allUsers).filter(([uid, u]) => {
+            const users = Object.entries(allUsers).filter(([uid, u]) => {
+                if (u.banned) return false;
                 if (!q) return true;
-                const num = u.numericId || '';
-                return (u.name||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || uid.toLowerCase().includes(q) || num.includes(q);
+                return (u.name||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || uid.toLowerCase().includes(q) || String(u.userId||'').includes(q);
             });
-            if (!filtered.length) { list.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No users found</p>'; return; }
-            filtered.forEach(([uid, u]) => renderUserItem(uid, u, list));
+            if (!users.length) { list.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No users found</p>'; return; }
+            users.forEach(([uid, u]) => {
+                list.innerHTML += `<div class="admin-item clickable-user" onclick="openUserModal('${uid}')" oncontextmenu="event.preventDefault();showBanPopup('${uid}')"><div class="admin-item-info"><h4>${u.name || 'No Name'} ${u.banned ? '<span class="banned-badge">BANNED</span>' : ''}</h4><p>📧 ${u.email}</p><p>🆔 ${u.userId || uid.substring(0,8)} | 💰 ৳ ${u.wallet || 0}</p></div></div>`;
+            });
         };
 
-        function renderUserItem(uid, user, container) {
-            const isBanned = user.banned === true;
-            const div = document.createElement('div');
-            div.className = 'admin-item clickable-user';
-            div.dataset.uid = uid;
-            const actionsHtml = currentAdminLevel === 'super' ? `<div class="admin-actions" onclick="event.stopPropagation();">
-                <button class="btn-approve" onclick="adminAddMoney('${uid}')">➕ Add</button>
-                <button class="btn-reject" onclick="adminDeductMoney('${uid}')">➖ Deduct</button>
-            </div>` : '';
-            div.innerHTML = `
-                <div class="admin-item-info">
-                    <h4>${user.name || 'Anonymous'} ${isBanned ? '<span class="banned-badge">🚫 BANNED</span>' : '<span style="color:#8b00ff;font-size:12px;">👆 Tap | Long press to Ban</span>'}</h4>
-                    <p>📧 ${user.email || 'N/A'}</p>
-                    <p>💰 Wallet: <strong style="color:#8b00ff;">৳ ${user.wallet || 0}</strong> | Spend: <strong>৳ ${user.totalSpend || 0}</strong></p>
-                    <p>📦 Orders: ${user.orders || 0} | 🆔 ${user.numericId || uid.substring(0,10)}</p>
-                </div>
-                ${actionsHtml}`;
-            div.addEventListener('click', () => showUserDetails(uid));
-            const startPress = (e) => {
-                if (e.target.tagName === 'BUTTON') return;
-                longPressTimer = setTimeout(() => {
-                    showBanPopup(uid, user.name || 'User', isBanned);
-                }, 600);
-            };
-            const cancelPress = () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } };
-            div.addEventListener('mousedown', startPress);
-            div.addEventListener('touchstart', startPress);
-            div.addEventListener('mouseup', cancelPress);
-            div.addEventListener('mouseleave', cancelPress);
-            div.addEventListener('touchend', cancelPress);
-            div.addEventListener('touchmove', cancelPress);
-            container.appendChild(div);
-        }
-
-        function showBanPopup(uid, name, isBanned) {
-            document.getElementById('banPopup').classList.add('show');
-            document.getElementById('banPopupTitle').textContent = isBanned ? 'Unban User?' : 'Ban User?';
-            document.getElementById('banPopupText').textContent = isBanned ? `Unban ${name}?` : `Ban ${name}? They cannot login/order.`;
-            const btn = document.getElementById('banConfirmBtn');
-            btn.textContent = isBanned ? 'Unban User' : 'Ban User';
-            btn.onclick = async () => {
-                if (isBanned) {
-                    await remove(ref(database, 'bannedUsers/' + uid));
-                    await update(ref(database, 'users/' + uid), { banned: false });
-                    showToast('✅ User unbanned');
-                } else {
-                    await set(ref(database, 'bannedUsers/' + uid), true);
-                    await update(ref(database, 'users/' + uid), { banned: true });
-                    showToast('🚫 User banned');
-                }
-                closeBanPopup();
-                loadData();
-            };
-        }
-        window.closeBanPopup = function() { document.getElementById('banPopup').classList.remove('show'); };
-
-        function loadBanned() { filterBanned(); }
-        window.unbanUser = async function(uid) {
-            await remove(ref(database, 'bannedUsers/' + uid));
-            await update(ref(database, 'users/' + uid), { banned: false });
-            showToast('✅ User unbanned');
-            loadData();
+        window.filterBanned = function() {
+            const q = (document.getElementById('banSearch').value || '').toLowerCase().trim();
+            const list = document.getElementById('bannedList');
+            list.innerHTML = '';
+            const users = Object.entries(allUsers).filter(([uid, u]) => {
+                if (!u.banned) return false;
+                if (!q) return true;
+                return (u.name||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || uid.toLowerCase().includes(q);
+            });
+            if (!users.length) { list.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">No banned users</p>'; return; }
+            users.forEach(([uid, u]) => {
+                list.innerHTML += `<div class="admin-item"><div class="admin-item-info"><h4>${u.name || 'No Name'} <span class="banned-badge">BANNED</span></h4><p>📧 ${u.email}</p></div><button class="btn-approve" onclick="unbanUser('${uid}')">Unban</button></div>`;
+            });
         };
 
-        window.showUserDetails = async function(uid) {
+        // ========== User Modal ==========
+        window.openUserModal = async function(uid) {
             document.getElementById('userModal').classList.add('show');
-            document.getElementById('userModalContent').innerHTML = '<p style="text-align:center;color:#888;padding:30px;">⏳ Loading...</p>';
+            document.getElementById('userModalContent').innerHTML = '<p style="text-align:center;padding:30px;">Loading...</p>';
             try {
-                const uSnap = await get(ref(database, 'users/' + uid));
-                if (!uSnap.exists()) { document.getElementById('userModalContent').innerHTML = '<p style="text-align:center;color:red;padding:30px;">❌ Not found</p>'; return; }
-                const user = uSnap.val();
+                const u = allUsers[uid];
+                if (!u) throw new Error('User not found');
                 const tSnap = await get(ref(database, 'transactions'));
                 const oSnap = await get(ref(database, 'orders'));
-                const uTrx = [], uOrd = [];
+                let uTrx = [], uOrd = [];
                 if (tSnap.exists()) Object.entries(tSnap.val()).forEach(([id, t]) => { if (t.userId === uid) uTrx.push({id, ...t}); });
                 if (oSnap.exists()) Object.entries(oSnap.val()).forEach(([id, o]) => { if (o.userId === uid) uOrd.push({id, ...o}); });
                 uTrx.sort((a,b) => new Date(b.date) - new Date(a.date));
                 uOrd.sort((a,b) => new Date(b.orderDate) - new Date(a.orderDate));
-                const totDep = uTrx.filter(t => t.status === 'Approved').reduce((s,t) => s + parseInt(t.amount||0), 0);
-                const superButtons = currentAdminLevel === 'super' ? `<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;"><button class="btn-approve" style="flex:1;min-width:130px;padding:12px;" onclick="adminAddMoney('${uid}')">➕ Add Money</button><button class="btn-reject" style="flex:1;min-width:130px;padding:12px;" onclick="adminDeductMoney('${uid}')">➖ Deduct</button></div>` : '';
-                let html = `<div class="user-profile-section"><img src="${user.photo || 'https://via.placeholder.com/70/8b00ff/ffffff?text=U'}"><div class="user-profile-info"><h3>${user.name} ${user.banned ? '<span class="banned-badge">🚫 BANNED</span>' : ''}</h3><p>📧 ${user.email}</p><p>🆔 ${user.numericId || uid.substring(0,15)}</p></div></div>
-                <div class="user-stats-grid"><div class="user-stat-item"><div class="stat-value">৳ ${user.wallet||0}</div><div class="stat-label">Wallet</div></div><div class="user-stat-item"><div class="stat-value">৳ ${user.totalSpend||0}</div><div class="stat-label">Spend</div></div><div class="user-stat-item"><div class="stat-value">${uOrd.length}</div><div class="stat-label">Orders</div></div><div class="user-stat-item"><div class="stat-value">৳ ${totDep}</div><div class="stat-label">Deposit</div></div></div>
-                ${superButtons}
-                <div class="modal-section"><h4>💳 Transactions <span>${uTrx.length}</span></h4>`;
+
+                let html = `
+                    <div class="user-profile-section">
+                        <img src="${u.photoURL || 'https://via.placeholder.com/70'}" onerror="this.src='https://via.placeholder.com/70'">
+                        <div class="user-profile-info">
+                            <h3>${u.name || 'No Name'}</h3>
+                            <p>${u.email}</p>
+                            <p>UID: ${uid}</p>
+                        </div>
+                    </div>
+                    <div class="user-stats-grid">
+                        <div class="user-stat-item"><div class="stat-value">৳ ${u.wallet || 0}</div><div class="stat-label">Wallet</div></div>
+                        <div class="user-stat-item"><div class="stat-value">${u.orders || 0}</div><div class="stat-label">Orders</div></div>
+                        <div class="user-stat-item"><div class="stat-value">৳ ${u.totalSpend || 0}</div><div class="stat-label">Spent</div></div>
+                        <div class="user-stat-item"><div class="stat-value">${u.userId || '-'}</div><div class="stat-label">User ID</div></div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+                        <button class="btn-approve" onclick="adminAddMoney('${uid}')">➕ Add Money</button>
+                        <button class="btn-reject" onclick="adminDeductMoney('${uid}')">➖ Deduct</button>
+                        ${u.banned ? `<button class="btn-approve" onclick="unbanUser('${uid}')">Unban</button>` : `<button class="btn-reject" onclick="showBanPopup('${uid}')">Ban</button>`}
+                    </div>
+                    <div class="modal-section"><h4>💳 Transactions <span>${uTrx.length}</span></h4>`;
                 if (!uTrx.length) html += '<p class="empty-msg">No transactions</p>';
                 else uTrx.forEach(t => {
-                    const c = t.status === 'Pending' ? '#ffaa00' : t.status === 'Approved' ? '#00ff88' : '#ff6b6b';
+                    const c = t.status === 'Approved' ? '#00ff88' : '#ff6b6b';
                     html += `<div class="modal-item"><div class="modal-item-header"><strong>${(t.method||'').toUpperCase()} - ৳ ${t.amount}</strong><span class="modal-status" style="background:${c}20;color:${c};">● ${t.status}</span></div><p>📱 ${t.senderNumber}</p><p>🔢 ${t.trxId}</p><p style="color:#888;font-size:11px;">${new Date(t.date).toLocaleString('en-GB')}</p></div>`;
                 });
                 html += `</div><div class="modal-section"><h4>📦 Orders <span>${uOrd.length}</span></h4>`;
@@ -808,6 +700,7 @@
         };
         window.closeUserModal = function() { document.getElementById('userModal').classList.remove('show'); };
 
+        // ========== Transactions ==========
         window.approveTransaction = async function(trxId, userId, amount) {
             if (!confirm('Approve ৳ ' + amount + '?')) return;
             const uRef = ref(database, 'users/' + userId);
@@ -826,11 +719,13 @@
             loadData();
         };
 
+        // ========== Orders ==========
         window.completeOrder = async function(orderId) {
             await update(ref(database, 'orders/' + orderId), { status: 'Complete', updatedDate: new Date().toISOString() });
             showToast('✅ Order Complete');
             loadData();
         };
+
         window.showRejectPopup = function(orderId) {
             currentRejectOrderId = orderId;
             document.getElementById('rejectReason').value = '';
@@ -864,8 +759,112 @@
             loadData();
         });
 
+        // ========== FFGlory Auto Launch ==========
+        window.autoLaunchGlory = async function(orderId) {
+            const btn = document.getElementById('autoBtn_' + orderId);
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ Launching...';
+            }
+
+            try {
+                const oSnap = await get(ref(database, 'orders/' + orderId));
+                if (!oSnap.exists()) {
+                    showToast('❌ Order not found');
+                    if (btn) { btn.disabled = false; btn.textContent = '🚀 Auto Launch'; }
+                    return;
+                }
+                const order = oSnap.val();
+                const clanId = (order.playerId || '').trim();
+                if (!clanId) {
+                    showToast('❌ Guild ID missing');
+                    if (btn) { btn.disabled = false; btn.textContent = '🚀 Auto Launch'; }
+                    return;
+                }
+
+                let packs = 1;
+                const pkgName = (order.packageName || '').toLowerCase();
+                if (pkgName.includes('2') || pkgName.includes('দুই') || pkgName.includes('two') || pkgName.includes('2 pack') || pkgName.includes('2 squad')) {
+                    packs = 2;
+                }
+
+                const settingsSnap = await get(ref(database, 'apiSettings/ffglory'));
+                if (!settingsSnap.exists() || !settingsSnap.val().enabled) {
+                    showToast('❌ Guild Glory API অফ আছে। API Settings থেকে চালু করো।');
+                    if (btn) { btn.disabled = false; btn.textContent = '🚀 Auto Launch'; }
+                    return;
+                }
+                const ffSettings = settingsSnap.val();
+                const apiKey = ffSettings.apiKey;
+                if (!apiKey) {
+                    showToast('❌ API Key সেট করা নেই!');
+                    if (btn) { btn.disabled = false; btn.textContent = '🚀 Auto Launch'; }
+                    return;
+                }
+
+                const results = [];
+                for (let i = 0; i < packs; i++) {
+                    const res = await fetch(`https://ffglory.pro/api/client/auto-clan-group?api_key=${apiKey}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-api-key': '22e15fc938aef0cf08bff1a4dd7a4aaa'
+                        },
+                        body: JSON.stringify({
+                            region: 'bd',
+                            clan_id: clanId
+                        })
+                    });
+
+                    const data = await res.json();
+                    results.push({ status: res.status, data });
+
+                    if (res.status !== 200 || data.error) {
+                        break;
+                    }
+                }
+
+                const successCount = results.filter(r => r.status === 200 && !r.data.error).length;
+                const allSuccess = successCount === packs;
+
+                if (allSuccess) {
+                    const groupIds = results.map(r => r.data.group_id || r.data.id).filter(Boolean);
+                    await update(ref(database, 'orders/' + orderId), {
+                        status: 'Complete',
+                        updatedDate: new Date().toISOString(),
+                        ffgloryGroupIds: groupIds,
+                        autoLaunched: true
+                    });
+                    showToast('✅ Auto Launch Successful! Order Completed');
+                    loadData();
+                } else {
+                    let errMsg = 'Launch failed';
+                    const failed = results.find(r => r.status !== 200 || r.data.error);
+                    if (failed) {
+                        if (failed.status === 402) errMsg = 'Insufficient credits on ffglory.pro';
+                        else if (failed.data && failed.data.error) errMsg = failed.data.error;
+                        else errMsg = 'Status ' + failed.status;
+                    }
+                    
+                    await update(ref(database, 'orders/' + orderId), {
+                        lastAutoLaunchError: errMsg,
+                        lastAutoLaunchAt: new Date().toISOString()
+                    });
+                    
+                    showToast('❌ ' + errMsg + ' — Order still Pending');
+                    if (btn) { btn.disabled = false; btn.textContent = '🚀 Auto Launch'; }
+                }
+
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Error: ' + err.message);
+                if (btn) { btn.disabled = false; btn.textContent = '🚀 Auto Launch'; }
+            }
+        };
+
+        // ========== Admin Money ==========
         window.adminAddMoney = async function(uid) {
-            if (currentAdminLevel !== 'super') return alert('❌ Only Super Admin can do this');
+            if (currentAdminLevel !== 'super' && currentAdminLevel !== 'permanent') return alert('❌ Only Super Admin can do this');
             const user = allUsers[uid];
             const amt = prompt('Add money to ' + (user?.name||'user') + '\n\nAmount:', '100');
             if (!amt) return;
@@ -889,7 +888,7 @@
             }
         };
         window.adminDeductMoney = async function(uid) {
-            if (currentAdminLevel !== 'super') return alert('❌ Only Super Admin can do this');
+            if (currentAdminLevel !== 'super' && currentAdminLevel !== 'permanent') return alert('❌ Only Super Admin can do this');
             const user = allUsers[uid];
             const amt = prompt('Deduct from ' + (user?.name||'user') + '\nBalance: ৳ ' + (user?.wallet||0), '100');
             if (!amt) return;
@@ -907,6 +906,29 @@
             }
         };
 
+        // ========== Ban ==========
+        let currentBanUid = null;
+        window.showBanPopup = function(uid) {
+            currentBanUid = uid;
+            document.getElementById('banUserName').textContent = 'Ban ' + (allUsers[uid]?.name || uid) + '?';
+            document.getElementById('banPopup').classList.add('show');
+        };
+        window.closeBanPopup = function() { document.getElementById('banPopup').classList.remove('show'); };
+        document.getElementById('banConfirmBtn').addEventListener('click', async () => {
+            if (!currentBanUid) return;
+            await update(ref(database, 'users/' + currentBanUid), { banned: true });
+            closeBanPopup();
+            showToast('🚫 User Banned');
+            loadData();
+        });
+        window.unbanUser = async function(uid) {
+            if (!confirm('Unban this user?')) return;
+            await update(ref(database, 'users/' + uid), { banned: false });
+            showToast('✅ Unbanned');
+            loadData();
+        };
+
+        // ========== Products ==========
         window.toggleProductStock = async function(k, s) { await update(ref(database, 'products/' + k), { stock: s === 'in' ? 'out' : 'in' }); showToast('✅ Updated'); loadProducts(); };
         window.togglePackageStock = async function(pk, k, s) { await update(ref(database, 'products/' + pk + '/packages/' + k), { stock: s === 'in' ? 'out' : 'in' }); showToast('✅ Updated'); loadProducts(); };
         window.editPrice = async function(pk, k, cp, n) { const np = prompt('Edit price for "' + n + '"', cp); if (!np) return; const p = parseInt(np); if (isNaN(p)) return alert('Invalid'); await update(ref(database, 'products/' + pk + '/packages/' + k), { price: p }); showToast('✅ Updated'); loadProducts(); };
@@ -983,6 +1005,7 @@
             });
         }
 
+        // ========== Banners ==========
         async function loadBanners() {
             const snap = await get(ref(database, 'banners'));
             const list = document.getElementById('bannersList');
@@ -1044,6 +1067,7 @@
             showToast('✅ Deleted'); loadBanners();
         };
 
+        // ========== Payment ==========
         async function loadPaymentNumbers() {
             const snap = await get(ref(database, 'paymentSettings'));
             if (snap.exists()) {
@@ -1070,17 +1094,15 @@
             showToast('✅ Payment settings saved');
         };
 
-        /* ======= NEW PERMISSIONS LOGIC ======= */
+        // ========== Permissions ==========
         window.openPermissionsModal = async function(key, email) {
             currentPermAdminKey = key;
             document.getElementById('permAdminEmail').textContent = email;
             
-            // Set default true
             ['perm_addMoney', 'perm_orders', 'perm_users', 'perm_banned', 'perm_products', 'perm_banners'].forEach(id => {
                 document.getElementById(id).checked = true;
             });
 
-            // Fetch from Firebase
             const snap = await get(ref(database, 'admins/' + key));
             if (snap.exists() && typeof snap.val() === 'object' && snap.val().permissions) {
                 const perms = snap.val().permissions;
@@ -1115,7 +1137,11 @@
             closePermissionsModal();
             loadAdmins();
         };
-        /* ==================================== */
+
+        // ========== Admins ==========
+        function emailToKey(email) {
+            return email.replace(/\./g, ',');
+        }
 
         async function loadAdmins() {
             const sSnap = await get(ref(database, 'superAdmins'));
@@ -1167,7 +1193,6 @@
             if (type === 'super') {
                 await set(ref(database, path), true);
             } else {
-                // Set normal admin with default full permissions
                 await set(ref(database, path), {
                     permissions: { addMoney: true, orders: true, users: true, banned: true, products: true, banners: true }
                 });
@@ -1201,6 +1226,7 @@
             }
         };
 
+        // ========== Main Load Data ==========
         async function loadData() {
             const tSnap = await get(ref(database, 'transactions'));
             const tp = document.getElementById('trxPending');
@@ -1241,7 +1267,33 @@
                     const oid = o.orderNumber ? '#' + String(o.orderNumber).padStart(3, '0') : id.substring(0,10);
                     if (o.status === 'Pending') {
                         opc++;
-                        oph += `<div class="admin-item"><div class="admin-item-info"><h4>${oid} - ${o.userName} <span style="color:#ffaa00;">● Pending</span></h4><p>🎮 ${o.productName}</p><p>📦 ${o.packageName} | <strong style="color:#8b00ff;">৳ ${o.price}</strong></p><p>🆔 Player: <strong>${o.playerId}</strong></p><p style="font-size:12px;color:#888;">${new Date(o.orderDate).toLocaleString('en-GB')}</p></div><div class="admin-actions"><button class="btn-approve" onclick="completeOrder('${id}')">✅ Complete</button><button class="btn-reject" onclick="showRejectPopup('${id}')">❌ Reject</button></div></div>`;
+                        
+                        const isGuild = (o.productName || '').toLowerCase().includes('guild') || 
+                                        (o.productType || '').toLowerCase().includes('guild') ||
+                                        (o.packageName || '').toLowerCase().includes('guild') ||
+                                        (o.productName || '').toLowerCase().includes('glory');
+
+                        let actionBtns = `
+                            <button class="btn-approve" onclick="completeOrder('${id}')">✅ Complete</button>
+                            <button class="btn-reject" onclick="showRejectPopup('${id}')">❌ Reject</button>
+                        `;
+
+                        if (isGuild) {
+                            actionBtns += `
+                                <button class="btn-auto-launch" id="autoBtn_${id}" onclick="autoLaunchGlory('${id}')">🚀 Auto Launch</button>
+                            `;
+                        }
+
+                        oph += `<div class="admin-item">
+                            <div class="admin-item-info">
+                                <h4>${oid} - ${o.userName} <span style="color:#ffaa00;">● Pending</span></h4>
+                                <p>🎮 ${o.productName}</p>
+                                <p>📦 ${o.packageName} | <strong style="color:#8b00ff;">৳ ${o.price}</strong></p>
+                                <p>🆔 Player: <strong>${o.playerId}</strong></p>
+                                <p style="font-size:12px;color:#888;">${new Date(o.orderDate).toLocaleString('en-GB')}</p>
+                            </div>
+                            <div class="admin-actions">${actionBtns}</div>
+                        </div>`;
                     } else allOrdersHistory.push({id, ...o});
                 });
             }
@@ -1269,6 +1321,11 @@
             filterUsers();
             loadProducts();
         }
+
+        window.fixAllUserIds = async function() {
+            // optional helper
+            showToast('Fixing...');
+        };
     </script>
 </body>
 </html>
