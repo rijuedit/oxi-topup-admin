@@ -50,7 +50,6 @@
     </style>
 </head>
 <body class="home-body">
-
     <div id="loginScreen" class="login-screen">
         <div class="login-box">
             <div style="font-size: 60px;">⚙️</div>
@@ -63,7 +62,6 @@
             <div id="loginError" class="login-error"></div>
         </div>
     </div>
-
     <div id="apiContent" style="display:none;">
         <nav class="home-navbar">
             <div class="home-logo">OXI <span>ADMIN</span></div>
@@ -72,13 +70,11 @@
                 <button class="btn-logout-admin" onclick="logoutAdmin()">Logout</button>
             </div>
         </nav>
-
         <div class="dash-container">
             <div class="page-title">
                 <h1>⚙️ API Settings</h1>
                 <p>Configure your API integrations for UID Check, Auto Top-Up, Payment, Telegram Bot and Guild Glory</p>
             </div>
-
             <div class="api-card">
                 <div class="api-card-header" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
                     <div class="api-card-title">🔍 Free Fire Info Checker Button</div>
@@ -89,7 +85,6 @@
                 </div>
                 <div class="info-box" style="margin-top: 15px; margin-bottom: 0;">💡 এই অপশনটি অন করলে ইউজার সাইডে "Free Fire Info Checker" বাটনটি দেখাবে, অফ করলে গায়েব হয়ে যাবে।</div>
             </div>
-
             <div class="api-card">
                 <div class="api-card-header">
                     <div class="api-card-title">🔍 UID to Name Check API</div>
@@ -130,7 +125,6 @@
                 </div>
                 <div class="status-msg" id="uidStatus"></div>
             </div>
-
             <div class="api-card">
                 <div class="api-card-header">
                     <div class="api-card-title">⚡ Auto Top-Up API</div>
@@ -173,7 +167,6 @@
                 </div>
                 <div class="status-msg" id="topupStatus"></div>
             </div>
-
             <div class="api-card">
                 <div class="api-card-header">
                     <div class="api-card-title">💳 Auto Add Money Gateway API</div>
@@ -207,7 +200,6 @@
                 </div>
                 <div class="status-msg" id="paymentStatus"></div>
             </div>
-
             <div class="api-card">
                 <div class="api-card-header">
                     <div class="api-card-title">🤖 Telegram Notification Bot Settings</div>
@@ -241,7 +233,6 @@
                 </div>
                 <div class="status-msg" id="telegramStatus"></div>
             </div>
-
             <div class="api-card">
                 <div class="api-card-header">
                     <div class="api-card-title">🏆 Guild Glory Bot (ffglory.pro)</div>
@@ -264,7 +255,7 @@
                         <option value="bd" selected>Bangladesh (bd)</option>
                     </select>
                 </div>
-                <div class="info-box">🔐 Master API Key Netlify-তে নিরাপদে রাখা আছে। এখানে শুধু FFGlory Personal API Key দিতে হবে।</div>
+                <div class="info-box">🔐 Master API Key Render-এ নিরাপদে রাখা আছে। এখানে শুধু FFGlory Personal API Key দিতে হবে।</div>
                 <div class="btn-row">
                     <button class="btn-save-api" onclick="saveFfgloryApi()">💾 Save Guild Glory Settings</button>
                     <button class="btn-test-api" onclick="testFfgloryApi()">🧪 Test Balance</button>
@@ -273,29 +264,25 @@
             </div>
         </div>
     </div>
-
     <div id="toast" class="toast"></div>
-
     <script type="module">
         import { auth, database, googleProvider, signInWithPopup, signOut, onAuthStateChanged, ref, get, set, checkAdminLevel } from './config.js';
-
-        const FFGLORY_FUNCTION_URL = 'https://oxi-topup-api.netlify.app/.netlify/functions/ffglory-balance';
+        
+        // এখানে সরাসরি Render API Backend-এর URL দেওয়া হয়েছে
+        const FFGLORY_FUNCTION_URL = 'https://oxi-topup-api.onrender.com/api/ffglory/balance';
 
         function addEyeToggle(input) {
             if (!input || input.dataset.eyeAdded === "true") return;
             input.dataset.eyeAdded = "true";
-
             const wrap = document.createElement("div");
             wrap.className = "secret-field-wrap";
             input.parentNode.insertBefore(wrap, input);
             wrap.appendChild(input);
-
             const button = document.createElement("button");
             button.type = "button";
             button.className = "secret-eye-btn";
             button.textContent = "👁";
             button.title = "Show/Hide";
-
             button.addEventListener("click", function () {
                 const showing = input.type === "text";
                 input.type = showing ? "password" : "text";
@@ -304,13 +291,11 @@
             });
             wrap.appendChild(button);
         }
-
         function setupEyeButtons() {
             document.querySelectorAll(
                 '#uidKey, #topupKey, #topupSecret, #paymentKey, #telegramOrderToken, #telegramOrderChatId, #telegramMoneyToken, #telegramMoneyChatId, #ffgloryApiKey'
             ).forEach(addEyeToggle);
         }
-
         document.getElementById('googleLoginBtn').addEventListener('click', async () => {
             try {
                 document.getElementById('loginError').style.display = 'none';
@@ -327,41 +312,34 @@
                 document.getElementById('loginError').style.display = 'block';
             }
         });
-
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 document.getElementById('loginScreen').style.display = 'flex';
                 document.getElementById('apiContent').style.display = 'none';
                 return;
             }
-
             const level = await checkAdminLevel(user.email);
-
             if (level !== 'permanent' && level !== 'super') {
                 await signOut(auth);
                 document.getElementById('loginError').textContent = '❌ Only Super Admin can access API Settings';
                 document.getElementById('loginError').style.display = 'block';
                 return;
             }
-
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('apiContent').style.display = 'block';
             setupEyeButtons();
             loadSettings();
         });
-
         window.logoutAdmin = async function() {
             await signOut(auth);
             location.reload();
         };
-
         window.showToast = function(msg) {
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.add('show');
             setTimeout(() => t.classList.remove('show'), 2500);
         };
-
         function showStatus(id, msg, type) {
             const el = document.getElementById(id);
             el.textContent = msg;
@@ -369,18 +347,14 @@
             el.style.display = 'block';
             setTimeout(() => el.style.display = 'none', 7000);
         }
-
         async function loadSettings() {
             try {
                 const snap = await get(ref(database, 'apiSettings'));
-
                 if (snap.exists()) {
                     const data = snap.val();
-
                     if (data.infoChecker) {
                         document.getElementById('infoCheckerEnabled').checked = data.infoChecker.enabled || false;
                     }
-
                     if (data.uid) {
                         document.getElementById('uidEnabled').checked = data.uid.enabled || false;
                         document.getElementById('uidProvider').value = data.uid.provider || '';
@@ -388,7 +362,6 @@
                         document.getElementById('uidKey').value = data.uid.key || '';
                         document.getElementById('uidMethod').value = data.uid.method || 'GET';
                     }
-
                     if (data.topup) {
                         document.getElementById('topupEnabled').checked = data.topup.enabled || false;
                         document.getElementById('topupProvider').value = data.topup.provider || '';
@@ -397,14 +370,12 @@
                         document.getElementById('topupSecret').value = data.topup.secret || '';
                         document.getElementById('topupCallback').value = data.topup.callback || '';
                     }
-
                     if (data.payment) {
                         document.getElementById('paymentEnabled').checked = data.payment.enabled || false;
                         document.getElementById('paymentProvider').value = data.payment.provider || '';
                         document.getElementById('paymentUrl').value = data.payment.url || '';
                         document.getElementById('paymentKey').value = data.payment.key || '';
                     }
-
                     if (data.telegram) {
                         document.getElementById('telegramEnabled').checked = data.telegram.enabled || false;
                         document.getElementById('telegramOrderToken').value = data.telegram.orderToken || '';
@@ -412,7 +383,6 @@
                         document.getElementById('telegramMoneyToken').value = data.telegram.moneyToken || '';
                         document.getElementById('telegramMoneyChatId').value = data.telegram.moneyChatId || '';
                     }
-
                     if (data.ffglory) {
                         document.getElementById('ffgloryEnabled').checked = data.ffglory.enabled || false;
                         document.getElementById('ffgloryApiKey').value = data.ffglory.apiKey || '';
@@ -424,10 +394,8 @@
                 showToast('❌ Settings load failed');
             }
         }
-
         window.saveInfoChecker = async function() {
             const isEnabled = document.getElementById('infoCheckerEnabled').checked;
-
             try {
                 await set(ref(database, 'apiSettings/infoChecker'), { enabled: isEnabled });
                 showToast(isEnabled ? '✅ Info Checker Button ON' : '❌ Info Checker Button OFF');
@@ -436,7 +404,6 @@
                 showToast('❌ Error Saving!');
             }
         };
-
         window.saveUidApi = async function() {
             const settings = {
                 enabled: document.getElementById('uidEnabled').checked,
@@ -445,7 +412,6 @@
                 key: document.getElementById('uidKey').value,
                 method: document.getElementById('uidMethod').value
             };
-
             try {
                 await set(ref(database, 'apiSettings/uid'), settings);
                 showStatus('uidStatus', '✅ UID API Settings saved!', 'success');
@@ -454,7 +420,6 @@
                 showStatus('uidStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.saveTopupApi = async function() {
             const settings = {
                 enabled: document.getElementById('topupEnabled').checked,
@@ -464,7 +429,6 @@
                 secret: document.getElementById('topupSecret').value,
                 callback: document.getElementById('topupCallback').value
             };
-
             try {
                 await set(ref(database, 'apiSettings/topup'), settings);
                 showStatus('topupStatus', '✅ Top-Up API Settings saved!', 'success');
@@ -473,7 +437,6 @@
                 showStatus('topupStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.savePaymentApi = async function() {
             const settings = {
                 enabled: document.getElementById('paymentEnabled').checked,
@@ -481,7 +444,6 @@
                 url: document.getElementById('paymentUrl').value,
                 key: document.getElementById('paymentKey').value
             };
-
             try {
                 await set(ref(database, 'apiSettings/payment'), settings);
                 showStatus('paymentStatus', '✅ Payment Gateway API Settings saved!', 'success');
@@ -490,7 +452,6 @@
                 showStatus('paymentStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.saveTelegramApi = async function() {
             const settings = {
                 enabled: document.getElementById('telegramEnabled').checked,
@@ -499,7 +460,6 @@
                 moneyToken: document.getElementById('telegramMoneyToken').value.trim(),
                 moneyChatId: document.getElementById('telegramMoneyChatId').value.trim()
             };
-
             try {
                 await set(ref(database, 'apiSettings/telegram'), settings);
                 showStatus('telegramStatus', '✅ Telegram Bot Settings saved!', 'success');
@@ -508,14 +468,12 @@
                 showStatus('telegramStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.saveFfgloryApi = async function() {
             const settings = {
                 enabled: document.getElementById('ffgloryEnabled').checked,
                 apiKey: document.getElementById('ffgloryApiKey').value.trim(),
                 region: document.getElementById('ffgloryRegion').value || 'bd'
             };
-
             try {
                 await set(ref(database, 'apiSettings/ffglory'), settings);
                 showStatus('ffgloryStatus', '✅ Guild Glory Settings saved!', 'success');
@@ -525,24 +483,18 @@
             }
         };
 
-        // FFGlory balance check is routed through the Netlify Function.
-        // The Master API Key is never placed in this browser-side HTML.
+        // FFGlory Balance Checker - Render API
         window.testFfgloryApi = async function() {
             const apiKey = document.getElementById('ffgloryApiKey').value.trim();
-
             if (!apiKey) {
                 return showStatus('ffgloryStatus', '⚠️ আগে Personal API Key (ak_...) দাও', 'error');
             }
-
             const button = document.querySelector('button[onclick="testFfgloryApi()"]');
-
             if (button) {
                 button.disabled = true;
                 button.textContent = '⏳ Checking...';
             }
-
-            showStatus('ffgloryStatus', '⏳ Netlify দিয়ে Balance পরীক্ষা হচ্ছে...', 'success');
-
+            showStatus('ffgloryStatus', '⏳ Render দিয়ে Balance পরীক্ষা হচ্ছে...', 'success');
             try {
                 const res = await fetch(FFGLORY_FUNCTION_URL, {
                     method: 'POST',
@@ -552,25 +504,20 @@
                     },
                     body: JSON.stringify({ apiKey })
                 });
-
                 let data = {};
-
                 try {
                     data = await res.json();
                 } catch (_) {
                     data = { error: 'Server থেকে সঠিক JSON পাওয়া যায়নি' };
                 }
-
                 if (!res.ok) {
                     const message = data.error || data.message || `Request failed (${res.status})`;
                     showStatus('ffgloryStatus', '❌ ' + message, 'error');
                     return;
                 }
-
                 const basic = data.basic_credits ?? data.data?.basic_credits ?? 0;
                 const premium = data.premium_credits ?? data.data?.premium_credits ?? 0;
                 const username = data.username || data.data?.username || '';
-
                 showStatus(
                     'ffgloryStatus',
                     `✅ Connected! ${username ? 'Account: ' + username + ' | ' : ''}Basic: ${basic} | Premium: ${premium}`,
@@ -591,27 +538,19 @@
             const url = document.getElementById('uidUrl').value;
             const key = document.getElementById('uidKey').value;
             const provider = document.getElementById('uidProvider').value;
-
             if (!url || !key) return showStatus('uidStatus', '⚠️ Fill URL and Key', 'error');
-
             showStatus('uidStatus', '⏳ Testing...', 'success');
-
             try {
                 const testUrl = url + (url.includes('?') ? '&' : '?') + 'uid=2493952050';
                 let headers = { 'Content-Type': 'application/json' };
-
                 if (provider === 'gamekinbo' || provider === 'gameskinbo') headers['x-api-key'] = key;
                 else headers['Authorization'] = 'Bearer ' + key;
-
                 const method = document.getElementById('uidMethod').value || 'GET';
                 const res = await fetch(testUrl, { method, headers });
                 const data = await res.json();
-
                 console.log('UID API Response:', data);
-
                 if (res.ok) {
                     const name = data.nickname || data.name || (data.AccountInfo && data.AccountInfo.AccountName) || (data.data && data.data.nickname);
-
                     if (name) showStatus('uidStatus', '✅ Working! Found: ' + name, 'success');
                     else showStatus('uidStatus', '✅ API responded - check console', 'success');
                 } else {
@@ -621,48 +560,35 @@
                 showStatus('uidStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.testTopupApi = async function() {
             const url = document.getElementById('topupUrl').value;
             const key = document.getElementById('topupKey').value;
             const provider = document.getElementById('topupProvider').value;
-
             if (!url || !key) return showStatus('topupStatus', '⚠️ Fill URL and Key', 'error');
-
             showStatus('topupStatus', '⏳ Testing...', 'success');
-
             try {
                 let headers = { 'Content-Type': 'application/json' };
-
                 if (provider === 'gamekinbo' || provider === 'gameskinbo') headers['x-api-key'] = key;
                 else headers['Authorization'] = 'Bearer ' + key;
-
                 const res = await fetch(url, { headers });
-
                 if (res.ok) showStatus('topupStatus', '✅ Connection successful!', 'success');
                 else showStatus('topupStatus', '❌ Error: ' + res.status, 'error');
             } catch (err) {
                 showStatus('topupStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.testPaymentApi = async function() {
             const url = document.getElementById('paymentUrl').value;
             const key = document.getElementById('paymentKey').value;
-
             if (!url || !key) return showStatus('paymentStatus', '⚠️ Fill URL and Key', 'error');
-
             showStatus('paymentStatus', '⏳ Testing Connection...', 'success');
-
             try {
                 const headers = {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
                     'RT-PAYMENTLY-API-KEY': key
                 };
-
                 const res = await fetch(url, { headers });
-
                 if (res.ok || res.status === 400 || res.status === 401 || res.status === 405) {
                     showStatus('paymentStatus', '✅ Server Connection Successful!', 'success');
                 } else {
@@ -672,18 +598,13 @@
                 showStatus('paymentStatus', '❌ ' + err.message, 'error');
             }
         };
-
         window.testTelegramApi = async function() {
             const token = document.getElementById('telegramOrderToken').value.trim();
             const chatId = document.getElementById('telegramOrderChatId').value.trim();
-
             if (!token || !chatId) return showStatus('telegramStatus', '⚠️ Please enter Order Bot Token & Chat ID first', 'error');
-
             showStatus('telegramStatus', '⏳ Testing...', 'success');
-
             try {
                 const tgUrl = `https://api.telegram.org/bot${token}/sendMessage`;
-
                 const res = await fetch(tgUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -692,7 +613,6 @@
                         text: "✅ Telegram Bot Setup Working Perfectly in Admin Panel!"
                     })
                 });
-
                 if (res.ok) showStatus('telegramStatus', '✅ Message sent successfully!', 'success');
                 else showStatus('telegramStatus', '❌ Bot error. Check Token/ID', 'error');
             } catch (err) {
